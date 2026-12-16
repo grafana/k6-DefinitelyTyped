@@ -135,6 +135,18 @@ export interface File {
     buffer: ArrayBuffer;
 }
 
+/** A file to select with {@link Locator.setInputFiles}. */
+export interface InputFile {
+    /** File name, including the extension. */
+    name: string;
+
+    /** MIME type, such as `text/plain`. */
+    mimetype: string;
+
+    /** Base64-encoded file contents. */
+    buffer: string;
+}
+
 export type ElementHandleOptions = {
     /**
      * Setting this to `true` will bypass the actionability checks (visible,
@@ -3222,6 +3234,16 @@ export interface Locator {
      * @returns A promise that resolves when the element is checked or unchecked.
      */
     setChecked(checked: boolean, options?: FrameCheckOptions): Promise<void>;
+
+    /**
+     * Replaces the files selected in the single file input matched by this locator.
+     * @param files One file, an array of files, or an empty array to clear the selection.
+     * @param options Timeout and navigation settings.
+     */
+    setInputFiles(
+        files: InputFile | InputFile[],
+        options?: Pick<ElementHandleOptions, "timeout" | "noWaitAfter">,
+    ): Promise<void>;
 
     /**
      * Press a single key on the keyboard or a combination of keys.
