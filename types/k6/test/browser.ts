@@ -1539,6 +1539,27 @@ async function test() {
     // $ExpectType Promise<void>
     locator.setChecked(true, { position: { x: 0, y: 0 } });
 
+    const file = { name: "a.txt", mimetype: "text/plain", buffer: "YQ==" };
+    // $ExpectType Promise<void>
+    locator.setInputFiles(file);
+    // $ExpectType Promise<void>
+    locator.setInputFiles([file, { name: "b.txt", mimetype: "text/plain", buffer: "Yg==" }], {
+        timeout: 5000,
+        noWaitAfter: true,
+    });
+    // $ExpectType Promise<void>
+    locator.setInputFiles([]);
+    // @ts-expect-error
+    locator.setInputFiles();
+    // @ts-expect-error
+    locator.setInputFiles("a.txt");
+    // @ts-expect-error
+    locator.setInputFiles({ name: "a.txt", mimetype: "text/plain" });
+    // @ts-expect-error
+    locator.setInputFiles({ ...file, buffer: new ArrayBuffer(0) });
+    // @ts-expect-error
+    locator.setInputFiles(file, { strict: false });
+
     // @ts-expect-error
     locator.pressSequentially();
     // @ts-expect-error
